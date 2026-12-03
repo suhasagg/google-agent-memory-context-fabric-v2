@@ -497,44 +497,86 @@ Contributions and bug reports are welcome; include a minimal reproduction, propo
 
 **Release date:** 2026-10-09 · **Release stage:** `v3.0.0-rc1` · **Status:** hardening candidate, not compliance-certified.
 
-## Google Ads applicability — proposed reference design
+## Google Ads engineering — repository-specific visual design gallery
 
-![Google Ads governed agent memory: proposed architecture and illustrative relationship path](docs/graphics/google-ads-reference.svg)
+Advertising memory and evidence governance. Existing persistent governed context infrastructure with hybrid retrieval, memory access grants, REST/MCP and ADK adapter; Ads integration is proposed. These ten diagrams describe independent conceptual proposals, not live Google integration, production deployment, measured results or affiliation.
 
-Retain authorized advertising context and evidence; isolate accounts and enforce retention. This graphic describes a **proposed adaptation**, not an implemented or certified Google Ads integration. Google services shown are conceptual integration points. This independent project is not affiliated with or endorsed by Google. Existing implementation and operational limits remain unchanged.
+### 01. Advertising memory topology
 
-## Google Ads engineering — detailed visual reference gallery
+![google-agent-memory-context-fabric-v2: Advertising memory topology](docs/graphics/google-ads/01-system-architecture.svg)
 
-Eight conceptual diagrams describe proposed Google Ads or Shopping extensions. The knowledge graph and external connectors shown are design targets, not claims of existing integrations, measured results or Google affiliation.
+**Concept and architecture.** Scope memory to a tenant/account; grants must authorize workload and purpose.
 
-### End-to-end reference architecture
+**How to read it.** Nodes are domain entities and links are proposed associations or dependencies. Components: Account context; Campaign decision; Evidence record; Agent workload; Access grant; Memory revision.
 
-![End-to-end reference architecture](docs/graphics/google-ads/01-system-architecture.svg)
+### 02. Purpose-bound recall
 
-### Typed advertising knowledge graph
+![google-agent-memory-context-fabric-v2: Purpose-bound recall](docs/graphics/google-ads/02-knowledge-graph.svg)
 
-![Typed advertising knowledge graph](docs/graphics/google-ads/02-knowledge-graph.svg)
+**Concept and architecture.** Authorization precedes retrieval; remembered facts are not permission tokens.
 
-### Bounded multi-agent reasoning
+**How to read it.** Read from left to right; preserve evidence and state across stages. Components: Agent identity; Purpose validation; Scope filter; Hybrid retrieval; Evidence-backed context.
 
-![Bounded multi-agent reasoning](docs/graphics/google-ads/03-agent-workflow.svg)
+### 03. Memory validity timeline
 
-### Data ingestion and freshness
+![google-agent-memory-context-fabric-v2: Memory validity timeline](docs/graphics/google-ads/03-agent-workflow.svg)
 
-![Data ingestion and freshness](docs/graphics/google-ads/04-data-pipeline.svg)
+**Concept and architecture.** Event validity, source revision and access expiry are distinct temporal constraints.
 
-### Security and human approval
+**How to read it.** Read from left to right; preserve evidence and state across stages. Components: Fact observed; Revision stored; Valid from; Grant revoked; Record expires.
 
-![Security and human approval](docs/graphics/google-ads/05-governance.svg)
+### 04. Grant isolation
 
-### Retrieval, reasoning and SLO plan
+![google-agent-memory-context-fabric-v2: Grant isolation](docs/graphics/google-ads/04-data-pipeline.svg)
 
-![Retrieval, reasoning and SLO plan](docs/graphics/google-ads/06-evaluation.svg)
+**Concept and architecture.** Revocation denies access; the revoked-agent link represents a control relationship, not permission.
 
-### Advertising decision walkthrough
+**How to read it.** Nodes are domain entities and links are proposed associations or dependencies. Components: Advertiser tenant; Authorized agent; Grant record; Evidence record; Revoked agent.
 
-![Advertising decision walkthrough](docs/graphics/google-ads/07-use-case.svg)
+### 05. Correction and deletion
 
-### Google Cloud deployment blueprint
+![google-agent-memory-context-fabric-v2: Correction and deletion](docs/graphics/google-ads/05-governance.svg)
 
-![Google Cloud deployment blueprint](docs/graphics/google-ads/08-cloud-deployment.svg)
+**Concept and architecture.** Review erasure across revisions and links; deployment-specific stores need verified deletion paths.
+
+**How to read it.** Branches are separate inputs or analyses that must be reconciled downstream. Components: Correction request; Record revisions; Graph links; Derived retrieval index; Verified deletion outcome.
+
+### 06. Google decision memory mapping
+
+![google-agent-memory-context-fabric-v2: Google decision memory mapping](docs/graphics/google-ads/06-evaluation.svg)
+
+**Concept and architecture.** Proposed connectors populate evidence-backed facts without storing raw user identifiers.
+
+**How to read it.** The upper row contains sources; the lower row represents mapping and analysis. Components: Ads aggregate snapshot; GA4 aggregate report; Reviewer decision; Normalized provenance; Scoped memory record; Agent context.
+
+### 07. MCP and ADK retrieval
+
+![google-agent-memory-context-fabric-v2: MCP and ADK retrieval](docs/graphics/google-ads/07-use-case.svg)
+
+**Concept and architecture.** Adapters share the authorization boundary; native end-to-end Ads integration is not established.
+
+**How to read it.** Branches are separate inputs or analyses that must be reconciled downstream. Components: Authorized request; MCP adapter; ADK adapter; Memory authorization; Cited response.
+
+### 08. Memory threat model
+
+![google-agent-memory-context-fabric-v2: Memory threat model](docs/graphics/google-ads/08-cloud-deployment.svg)
+
+**Concept and architecture.** Use synthetic adversarial tests for access and integrity; deny on missing policy.
+
+**How to read it.** Compare the individual criteria; cells are not numerical measurements. Components: Cross-tenant query; Expired grant; Stale fact; Prompt injection; Unauthorized sharing; Retention breach.
+
+### 09. Campaign decision recall
+
+![google-agent-memory-context-fabric-v2: Campaign decision recall](docs/graphics/google-ads/09-domain-controls.svg)
+
+**Concept and architecture.** This illustrative recall does not change a campaign or imply past decision remains valid.
+
+**How to read it.** Read from left to right; preserve evidence and state across stages. Components: Why was budget reviewed?; Retrieve approved decision; Check evidence date; Check current grant; Return cited context.
+
+### 10. Memory reliability plan
+
+![google-agent-memory-context-fabric-v2: Memory reliability plan](docs/graphics/google-ads/10-domain-validation.svg)
+
+**Concept and architecture.** Local release candidate tests are not proof of HA, distributed stores or benchmark superiority.
+
+**How to read it.** Compare the individual criteria; cells are not numerical measurements. Components: Recall precision; Grant isolation; Revocation checks; Backup recovery; Deletion verification; Audit integrity.
