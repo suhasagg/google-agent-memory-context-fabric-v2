@@ -647,3 +647,106 @@ Google integration references: [Google Ads reporting](https://developers.google.
 
 **Outputs, failure handling and validation:** Define acceptance metrics and operational recovery tests; no benchmark superiority or production SLA is claimed.
 
+## Meta / Facebook engineering — repository-specific visual gallery
+
+**Scoped business conversation memory for Meta adapters.** Reuse governed persistent memory, hybrid retrieval, provenance, access grants and REST/MCP/ADK boundaries. Add separate Meta business-conversation metadata ingestion and purpose scope; preserve existing Google integration docs.
+
+Independent proposed adaptations; no live Meta integration, official affiliation, internal architecture or measured outcomes claimed. Validate API version, app review, permissions and platform terms before implementing.
+
+### 01. Business memory relationship graph
+
+![google-agent-memory-context-fabric-v2: Business memory relationship graph](docs/graphics/meta-facebook/01-business-memory-relationship-graph.svg)
+
+**Concept and step-by-step workflow:** Store minimal authorized business context and approved decisions with source revision, purpose and retention; do not store unnecessary chat content.
+
+**Diagram reading guide:** Business account → Conversation reference; Business account → Reviewed decision; Conversation reference → Catalog fact; Scoped grant → Business account; Reviewed decision → Evidence record. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Extend existing memory record and relationship contracts with channel/business provenance and separate account namespace.
+
+**Expected outputs, failure handling and validation:** Reject cross-account links, secrets and unscoped messages; no broad consumer inbox access.
+
+### 02. Authorized channel context recall
+
+![google-agent-memory-context-fabric-v2: Authorized channel context recall](docs/graphics/meta-facebook/02-authorized-channel-context-recall.svg)
+
+**Concept and step-by-step workflow:** Authenticate caller, validate grant scope and record expiry before ranking allowed records; return only relevant evidence-backed context.
+
+**Diagram reading guide:** Workload identity → Grant and purpose → Validity filter → Hybrid recall → Cited context. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse governed retrieval and revocation controls; add channel-specific role/account mapping for approved business agents.
+
+**Expected outputs, failure handling and validation:** Expired permission and wrong account deny retrieval; remembered text cannot authorize sending.
+
+### 03. Conversation retention timeline
+
+![google-agent-memory-context-fabric-v2: Conversation retention timeline](docs/graphics/meta-facebook/03-conversation-retention-timeline.svg)
+
+**Concept and step-by-step workflow:** Distinguish message event time, memory creation and fact validity, grant revocation and retention expiration. Re-evaluate at recall time.
+
+**Diagram reading guide:** Authorized event → Minimal record → Fact correction → Grant revoked → Retention expiry. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse temporal record and revision mechanisms; add business messaging-specific retention configuration and deletion integration.
+
+**Expected outputs, failure handling and validation:** Test stale fact, late deletion and revoked grant; no guarantee of erasure from unimplemented external stores.
+
+### 04. Meta ingestion provenance
+
+![google-agent-memory-context-fabric-v2: Meta ingestion provenance](docs/graphics/meta-facebook/04-meta-ingestion-provenance.svg)
+
+**Concept and step-by-step workflow:** Accept only authorized event/report metadata, minimize payload, derive source ID and digest, then write through existing scoped memory contract.
+
+**Diagram reading guide:** Permitted business event → Redact unnecessary content → Normalize evidence → Scoped memory write → Audit record. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Build separate webhook/report adapter with explicit purpose and idempotent event mapping; keep provider credentials outside memory.
+
+**Expected outputs, failure handling and validation:** Replayed event produces one record; unsupported or unauthorized fields rejected.
+
+### 05. MCP business agent memory access
+
+![google-agent-memory-context-fabric-v2: MCP business agent memory access](docs/graphics/meta-facebook/05-mcp-business-agent-memory-access.svg)
+
+**Concept and step-by-step workflow:** Route agent through approved interface, apply same identity/purpose policy and return cited records. No capability to send messages from memory lookup.
+
+**Diagram reading guide:** Scoped agent call → MCP retrieval; Scoped agent call → REST retrieval; MCP retrieval → Shared authorization; REST retrieval → Shared authorization; Shared authorization → Evidence response. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse existing MCP/REST adapters; introduce business account scope at the boundary without bypassing policy.
+
+**Expected outputs, failure handling and validation:** Test parity across interfaces, malformed request and unavailable memory; no native Meta API claim.
+
+### 06. Deletion and revision audit
+
+![google-agent-memory-context-fabric-v2: Deletion and revision audit](docs/graphics/meta-facebook/06-deletion-and-revision-audit.svg)
+
+**Concept and step-by-step workflow:** Identify affected records, revisions and links; apply supported correction/deletion and verify derived index consistency and audit policy.
+
+**Diagram reading guide:** Deletion or correction → Record revisions; Deletion or correction → Relationship links; Deletion or correction → Retrieval index; Record revisions → Verified disposition; Relationship links → Verified disposition; Retrieval index → Verified disposition. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse existing deletion/revision features; verify any new queue, backup or external store separately.
+
+**Expected outputs, failure handling and validation:** Test stale indexes and replay after deletion; report limits on backup retention.
+
+### 07. Business memory threat matrix
+
+![google-agent-memory-context-fabric-v2: Business memory threat matrix](docs/graphics/meta-facebook/07-business-memory-threat-matrix.svg)
+
+**Concept and step-by-step workflow:** Evaluate scope, provenance, revocation and deletion; treat retrieved text as evidence not instructions. Re-read authoritative catalog data before transaction.
+
+**Diagram reading guide:** Independent dimensions: Cross-tenant recall; Stored injection; Revoked grant; Stale catalog fact; Excess retention; Unauthorized sharing. No measured values are implied.
+
+**How to adapt the current repository:** Reuse security and audit controls; add mock Meta channel events and adversarial memory fixtures.
+
+**Expected outputs, failure handling and validation:** No leaked conversation data or unauthorized actions; fail closed.
+
+### 08. Memory reliability evaluation
+
+![google-agent-memory-context-fabric-v2: Memory reliability evaluation](docs/graphics/meta-facebook/08-memory-reliability-evaluation.svg)
+
+**Concept and step-by-step workflow:** Build fictional business context and decisions, run labeled queries and lifecycle tests, verify evidence and permission changes.
+
+**Diagram reading guide:** Independent dimensions: Recall precision; Grant isolation; Revision integrity; Expiry correctness; Deletion replay; Audit recovery. No measured values are implied.
+
+**How to adapt the current repository:** Extend release-candidate test suite with mock business metadata, no real credentials; validate distributed deployment separately.
+
+**Expected outputs, failure handling and validation:** No production Meta integration, HA or benchmark superiority claimed.
+
+Official references: [Meta developer docs](https://developers.facebook.com/docs/) · [Graph API](https://developers.facebook.com/docs/graph-api/overview/) · [WhatsApp Business Platform](https://developers.facebook.com/documentation/business-messaging/whatsapp/overview).
