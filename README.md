@@ -501,6 +501,12 @@ Contributions and bug reports are welcome; include a minimal reproduction, propo
 
 Advertising memory and evidence governance. Existing persistent governed context infrastructure with hybrid retrieval, memory access grants, REST/MCP and ADK adapter; Ads integration is proposed. These ten diagrams describe independent conceptual proposals, not live Google integration, production deployment, measured results or affiliation.
 
+### Adaptation strategy for the current repository
+
+Reuse the existing governed persistent memory runtime, hybrid retrieval, provenance, grant/revocation policies, REST/MCP and ADK adapter. Add a separate Ads/GA4 snapshot ingestion workload with narrowly scoped account mapping; do not treat the release candidate as a deployed distributed memory service.
+
+Google integration references: [Google Ads reporting](https://developers.google.com/google-ads/api/docs/reporting/uireports) · [GA4 Data API](https://developers.google.com/analytics/devguides/reporting/data/v1) · [Merchant API](https://developers.google.com/merchant/api/guides/products/overview). These are proposed adapter contracts; live data access and field compatibility must be validated separately.
+
 ### 01. Advertising memory topology
 
 ![google-agent-memory-context-fabric-v2: Advertising memory topology](docs/graphics/google-ads/01-system-architecture.svg)
@@ -508,6 +514,12 @@ Advertising memory and evidence governance. Existing persistent governed context
 **Concept and architecture.** Scope memory to a tenant/account; grants must authorize workload and purpose.
 
 **How to read it.** Nodes are domain entities and links are proposed associations or dependencies. Components: Account context; Campaign decision; Evidence record; Agent workload; Access grant; Memory revision.
+
+**Step-by-step workflow:** Create scoped memory records for account context, past campaign decisions and source evidence. Link records to revisions and grants; query only through an authenticated agent workload.
+
+**How to adapt the current repository:** Reuse the current record/provenance and relationship model; define a proposed advertising memory schema containing account resource name, reporting interval, currency and source digest.
+
+**Outputs, failure handling and validation:** Reject cross-account links and unscoped records; return record IDs and provenance rather than raw credentials or personal data.
 
 ### 02. Purpose-bound recall
 
@@ -517,6 +529,12 @@ Advertising memory and evidence governance. Existing persistent governed context
 
 **How to read it.** Read from left to right; preserve evidence and state across stages. Components: Agent identity; Purpose validation; Scope filter; Hybrid retrieval; Evidence-backed context.
 
+**Step-by-step workflow:** Authenticate workload, resolve tenant and purpose, evaluate grants and record validity before retrieval. Rank allowed records and return only cited context to the calling agent.
+
+**How to adapt the current repository:** Reuse existing authorization and hybrid retrieval pipeline; add a purpose allowlist for advertising analysis and a separate account mapping.
+
+**Outputs, failure handling and validation:** Test same-name accounts, expired grant and revoked workload; ensure unauthorized records never enter model context.
+
 ### 03. Memory validity timeline
 
 ![google-agent-memory-context-fabric-v2: Memory validity timeline](docs/graphics/google-ads/03-agent-workflow.svg)
@@ -524,6 +542,12 @@ Advertising memory and evidence governance. Existing persistent governed context
 **Concept and architecture.** Event validity, source revision and access expiry are distinct temporal constraints.
 
 **How to read it.** Read from left to right; preserve evidence and state across stages. Components: Fact observed; Revision stored; Valid from; Grant revoked; Record expires.
+
+**Step-by-step workflow:** Distinguish fact observation time, effective interval, stored revision, access-grant expiry and record retention. At recall time evaluate each independently.
+
+**How to adapt the current repository:** Reuse existing temporal validity and revision mechanisms. Populate Ads report date and data retrieval time separately because historical metrics can be revised.
+
+**Outputs, failure handling and validation:** Test future-dated records, expired facts and late report correction; return latest valid authorized revision or abstain.
 
 ### 04. Grant isolation
 
@@ -533,6 +557,12 @@ Advertising memory and evidence governance. Existing persistent governed context
 
 **How to read it.** Nodes are domain entities and links are proposed associations or dependencies. Components: Advertiser tenant; Authorized agent; Grant record; Evidence record; Revoked agent.
 
+**Step-by-step workflow:** Resolve agent identity and its grants, verify tenant/account scope, check expiry and revocation, then allow only authorized evidence traversal.
+
+**How to adapt the current repository:** Reuse existing grant and revocation controls; introduce advertising-specific workload roles and explicit grant purpose without granting blanket account access.
+
+**Outputs, failure handling and validation:** Test grant leakage across accounts, revocation during recall and stale cached permissions; deny on uncertainty.
+
 ### 05. Correction and deletion
 
 ![google-agent-memory-context-fabric-v2: Correction and deletion](docs/graphics/google-ads/05-governance.svg)
@@ -540,6 +570,12 @@ Advertising memory and evidence governance. Existing persistent governed context
 **Concept and architecture.** Review erasure across revisions and links; deployment-specific stores need verified deletion paths.
 
 **How to read it.** Branches are separate inputs or analyses that must be reconciled downstream. Components: Correction request; Record revisions; Graph links; Derived retrieval index; Verified deletion outcome.
+
+**Step-by-step workflow:** When a fact is corrected or erased, identify revisions, graph relationships and retrieval index entries, then update/delete according to the retention contract and verify results.
+
+**How to adapt the current repository:** Reuse current correction/deletion and local integrity features. Any future distributed cache or graph backend requires its own deletion verification and backup lifecycle.
+
+**Outputs, failure handling and validation:** Test stale index entries and orphan links; document whether backup erasure is supported rather than promising complete external deletion.
 
 ### 06. Google decision memory mapping
 
@@ -549,6 +585,12 @@ Advertising memory and evidence governance. Existing persistent governed context
 
 **How to read it.** The upper row contains sources; the lower row represents mapping and analysis. Components: Ads aggregate snapshot; GA4 aggregate report; Reviewer decision; Normalized provenance; Scoped memory record; Agent context.
 
+**Step-by-step workflow:** Collect permitted Ads aggregate snapshots, GA4 reports and reviewed campaign decisions; normalize metrics and dates, assign provenance, and write scoped memory records.
+
+**How to adapt the current repository:** Add a dedicated ingestion adapter using REST or the existing memory write contract; preserve source IDs and purpose, avoid raw identifiers and credentials in memory.
+
+**Outputs, failure handling and validation:** Mock report revisions, duplicate ingestion and denied scope; verify idempotent correction and audit history.
+
 ### 07. MCP and ADK retrieval
 
 ![google-agent-memory-context-fabric-v2: MCP and ADK retrieval](docs/graphics/google-ads/07-use-case.svg)
@@ -556,6 +598,12 @@ Advertising memory and evidence governance. Existing persistent governed context
 **Concept and architecture.** Adapters share the authorization boundary; native end-to-end Ads integration is not established.
 
 **How to read it.** Branches are separate inputs or analyses that must be reconciled downstream. Components: Authorized request; MCP adapter; ADK adapter; Memory authorization; Cited response.
+
+**Step-by-step workflow:** Receive scoped request from MCP or ADK adapter, validate caller identity/purpose, run governed retrieval and return citations and validity metadata.
+
+**How to adapt the current repository:** Reuse existing adapter interfaces; a Google Ads agent would call memory tools for context rather than giving adapters direct Ads mutation capability.
+
+**Outputs, failure handling and validation:** Test equivalent authorization across interfaces and unavailable memory; no native end-to-end Ads integration is claimed.
 
 ### 08. Memory threat model
 
@@ -565,6 +613,12 @@ Advertising memory and evidence governance. Existing persistent governed context
 
 **How to read it.** Compare the individual criteria; cells are not numerical measurements. Components: Cross-tenant query; Expired grant; Stale fact; Prompt injection; Unauthorized sharing; Retention breach.
 
+**Step-by-step workflow:** Enumerate attacks: untrusted stored instructions, cross-tenant query, stale grant, unauthorized sharing and retention failure. Enforce scope before retrieval and treat retrieved text as data.
+
+**How to adapt the current repository:** Reuse policy and audit mechanisms; add advertising-specific fixture records containing adversarial content and multiple account mappings.
+
+**Outputs, failure handling and validation:** Require denial on invalid grant, no secrets in traces and no prompt instruction execution from memory records.
+
 ### 09. Campaign decision recall
 
 ![google-agent-memory-context-fabric-v2: Campaign decision recall](docs/graphics/google-ads/09-domain-controls.svg)
@@ -573,6 +627,12 @@ Advertising memory and evidence governance. Existing persistent governed context
 
 **How to read it.** Read from left to right; preserve evidence and state across stages. Components: Why was budget reviewed?; Retrieve approved decision; Check evidence date; Check current grant; Return cited context.
 
+**Step-by-step workflow:** For 'why was this budget reviewed?', retrieve decision and source report, check current grant and time validity, return reviewed rationale with source references and caveats.
+
+**How to adapt the current repository:** Reuse governed recall and structured evidence context. Store approved analysis decisions, not authorization to change live campaigns.
+
+**Outputs, failure handling and validation:** Verify current versus historical fact distinction; unknown or expired evidence yields explicit uncertainty.
+
 ### 10. Memory reliability plan
 
 ![google-agent-memory-context-fabric-v2: Memory reliability plan](docs/graphics/google-ads/10-domain-validation.svg)
@@ -580,3 +640,10 @@ Advertising memory and evidence governance. Existing persistent governed context
 **Concept and architecture.** Local release candidate tests are not proof of HA, distributed stores or benchmark superiority.
 
 **How to read it.** Compare the individual criteria; cells are not numerical measurements. Components: Recall precision; Grant isolation; Revocation checks; Backup recovery; Deletion verification; Audit integrity.
+
+**Step-by-step workflow:** Use synthetic account facts and labels to test recall precision, grant isolation, revocation, deletion and backup/audit integrity; replay local fixtures.
+
+**How to adapt the current repository:** Extend existing release-candidate tests with Ads report and decision record schemas. Validate separately if introducing distributed stores or HA.
+
+**Outputs, failure handling and validation:** Define acceptance metrics and operational recovery tests; no benchmark superiority or production SLA is claimed.
+
