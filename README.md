@@ -496,3 +496,9 @@ Contributions and bug reports are welcome; include a minimal reproduction, propo
 **License status:** the uploaded original repository archive did not contain a project-level LICENSE file. No new licensing terms have been invented on your behalf. Choose and add a license (for example Apache-2.0 or MIT, after reviewing third-party dependencies) before presenting this as openly reusable source code.
 
 **Release date:** 2026-10-09 · **Release stage:** `v3.0.0-rc1` · **Status:** hardening candidate, not compliance-certified.
+
+## Google Ads applicability — proposed reference design
+
+![Google Ads governed agent memory: proposed architecture and illustrative relationship path](docs/graphics/google-ads-reference.svg)
+
+Retain authorized advertising context and evidence; isolate accounts and enforce retention. This graphic describes a **proposed adaptation**, not an implemented or certified Google Ads integration. Google services shown are conceptual integration points. This independent project is not affiliated with or endorsed by Google. Existing implementation and operational limits remain unchanged.
